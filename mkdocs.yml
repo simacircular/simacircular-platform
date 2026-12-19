@@ -1,0 +1,39 @@
+site_name: SIMACIRCULAR · Dona-li una segona vida
+site_description: Plataforma digital de economía circular y reutilización para el IES Lluís Simarro
+site_author: Equipo SIMACIRCULAR
+repo_url: https://github.com/simacircular/simacircular-platform
+repo_name: simacircular/simacircular-platform
+theme:
+  name: material
+  language: es
+  palette:
+    - scheme: default
+      primary: green
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Modo oscuro
+    - scheme: slate
+      primary: green
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Modo claro
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+nav:
+  - Inicio: index.md
+  - Ficha del reto: 00-ficha-del-reto/index.md
+  - 1. Introducción y contexto: 01-introduccion/index.md
+  - 2. Justificación y objetivos: 02-justificacion-objetivos/index.md
+  - 3. Requisitos y actores: 03-requisitos-actores/index.md
+  - 4. Arquitectura y modelo de datos: 04-arquitectura-datos/index.md
+  - 5. Implementación: 05-implementacion/index.md
+  - 6. Pruebas, seguridad y calidad: 06-pruebas-seguridad-calidad/index.md
+  - 7. Sostenibilidad e impacto: 07-sostenibilidad-impacto/index.md
+  - 8. Modelo de servicio y escalabilidad: 08-modelo-servicio-escalabilidad/index.md
+  - 9. Conclusiones y mejoras: 09-conclusiones-mejoras/index.md
+  - 10. Anexos: 10-anexos/index.md
+  - Diario de seguimiento: diario-seguimiento.md

@@ -1,0 +1,39 @@
+# --- Documentos personales y de guía: nunca se suben ---
+_NO_SUBIR/
+CLAUDE.md
+AGENTS.md
+ordenes/
+.claude/
+
+# --- Secretos y entorno ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+*.keystore
+local.properties
+secrets/
+
+# --- IDE y sistema ---
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# --- Compilación y dependencias ---
+build/
+.gradle/
+target/
+out/
+node_modules/
+__pycache__/
+*.pyc
+*.apk
+*.aab
+
+# --- Documentación generada (MkDocs) ---
+site/
+.venv/
