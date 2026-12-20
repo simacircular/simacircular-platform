@@ -101,7 +101,7 @@ La solución se llama **SIMACIRCULAR Platform** y está formada por:
 | Backend de servicios | Spring Boot y PostgreSQL | Aaron |
 | Backend de datos y gestión | Odoo | Aaron |
 | Frontend de escritorio | Qt | Cesar |
-| Frontend móvil | Kotlin, Jetpack Compose y Material 3 | Asier |
+| Frontend móvil | Kotlin (Android); Jetpack Compose y Material 3 propuestos | Asier |
 | Despliegue, sostenibilidad y emprendimiento | AWS | Xavi |
 
 Entregables: repositorio GitHub completo, documentación en `docs/`, API funcional con base de datos,
