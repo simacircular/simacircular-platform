@@ -55,7 +55,7 @@ gestiona la administración.
 
 ## 3.4 Requisitos funcionales
 
-Prioridad según MoSCoW: **D** = debe (MVP), **S** = debería, **C** = podría.
+Prioridad (adaptación en español de MoSCoW): **D** = debe (imprescindible para el MVP), **S** = debería, **C** = podría.
 
 | ID | Requisito | Actores | Componente | Prio. | Origen |
 |---|---|---|---|---|---|
@@ -85,7 +85,7 @@ Prioridad según MoSCoW: **D** = debe (MVP), **S** = debería, **C** = podría.
 | ID | Requisito | Ámbito | Prio. | Origen |
 |---|---|---|---|---|
 | RNF-01 | Autenticación y autorización por roles; un usuario no puede invocar operaciones de moderación | API | D | §8 |
-| RNF-02 | Las contraseñas se guardan cifradas con hash y la sesión se gestiona con tokens | API, app | D | §5, §14 |
+| RNF-02 | Las contraseñas se almacenan con un hash seguro (no reversible) y la sesión se gestiona con tokens | API, app | D | §5, §14 |
 | RNF-03 | Las comunicaciones con la API en la nube van cifradas (HTTPS) | Nube | D | §5, §14 |
 | RNF-04 | Minimización de datos personales y medidas de protección de datos | Todos | D | §5, §14 |
 | RNF-05 | Diseño accesible y usable: contraste suficiente, tamaños legibles y descripciones de contenido | App, Qt | D | §5, §14 |
