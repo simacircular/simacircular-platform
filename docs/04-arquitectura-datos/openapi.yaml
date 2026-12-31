@@ -1,0 +1,618 @@
+openapi: 3.1.0
+info:
+  title: SIMACIRCULAR API
+  version: 0.1.0
+servers:
+- url: http://localhost:8080/api/v1
+security:
+- bearer: []
+paths:
+  /auth/registro:
+    post:
+      summary: Crear cuenta
+      responses:
+        '201':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Perfil'
+        default:
+          description: Error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Registro'
+      security: []
+  /auth/login:
+    post:
+      summary: Iniciar sesión
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Token'
+        default:
+          description: Error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+      security: []
+  /me:
+    get:
+      summary: Mi perfil
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Perfil'
+        default:
+          description: Error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /me/publicaciones:
+    get:
+      summary: Mi historial
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Publicacion'
+        default:
+          description: Error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /categorias:
+    get:
+      summary: Categorías
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Categoria'
+        default:
+          description: Error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      security: []
+  /publicaciones:
+    get:
+      summary: Buscar disponibles
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Publicacion'
+        default:
+          description: Error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      security: []
+      parameters:
+      - name: q
+        in: query
+        schema:
+          type: string
+      - name: categoriaId
+        in: query
+        schema:
+          type: integer
+      - name: modalidad
+        in: query
+        schema:
+          type: string
+      - name: page
+        in: query
+        schema:
+          type: integer
+      - name: size
+        in: query
+        schema:
+          type: integer
+    post:
+      summary: Publicar objeto
+      responses:
+        '201':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Publicacion'
+        default:
+          description: Error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NuevaPublicacion'
+  /publicaciones/{id}:
+    get:
+      summary: Detalle
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Publicacion'
+        default:
+          description: Error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      security: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+  /solicitudes:
+    get:
+      summary: Enviadas y recibidas
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Solicitud'
+        default:
+          description: Error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Solicitar objeto
+      responses:
+        '201':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Solicitud'
+        default:
+          description: Error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NuevaSolicitud'
+  /solicitudes/{id}/aceptar:
+    post:
+      summary: Aceptar (solo propietario)
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transaccion'
+        default:
+          description: Error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+  /solicitudes/{id}/rechazar:
+    post:
+      summary: Rechazar (solo propietario)
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Solicitud'
+        default:
+          description: Error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+  /transacciones/{id}/entregar:
+    post:
+      summary: Registrar entrega
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transaccion'
+        default:
+          description: Error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+  /transacciones/{id}/devolver:
+    post:
+      summary: Devolver préstamo
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transaccion'
+        default:
+          description: Error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+  /incidencias:
+    post:
+      summary: Reportar incidencia
+      responses:
+        '201':
+          description: OK
+        default:
+          description: Error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NuevaIncidencia'
+  /retos:
+    get:
+      summary: Retos
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Reto'
+        default:
+          description: Error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /indicadores:
+    get:
+      summary: Indicadores de impacto
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Indicador'
+        default:
+          description: Error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      security: []
+components:
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Registro:
+      type: object
+      required:
+      - nombre
+      - email
+      - password
+      properties:
+        nombre:
+          type: string
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 8
+    Login:
+      type: object
+      required:
+      - email
+      - password
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+    Token:
+      type: object
+      required:
+      - token
+      properties:
+        token:
+          type: string
+    Perfil:
+      type: object
+      required:
+      - id
+      - nombre
+      - email
+      - rol
+      properties:
+        id:
+          type: integer
+        nombre:
+          type: string
+        email:
+          type: string
+        rol:
+          type: string
+          enum:
+          - alumnado
+          - profesorado
+          - pas
+          - admin
+    Categoria:
+      type: object
+      required:
+      - id
+      - nombre
+      - esTic
+      properties:
+        id:
+          type: integer
+        nombre:
+          type: string
+        esTic:
+          type: boolean
+    NuevaPublicacion:
+      type: object
+      required:
+      - titulo
+      - categoriaId
+      - modalidad
+      - conservacion
+      properties:
+        titulo:
+          type: string
+        descripcion:
+          type: string
+        categoriaId:
+          type: integer
+        modalidad:
+          type: string
+          enum:
+          - donacion
+          - prestamo
+          - intercambio
+        conservacion:
+          type: string
+          enum:
+          - nuevo
+          - bueno
+          - usado
+          - reparar
+        imagenBase64:
+          type: string
+    Publicacion:
+      type: object
+      required:
+      - id
+      - titulo
+      - categoria
+      - modalidad
+      - estado
+      properties:
+        id:
+          type: integer
+        titulo:
+          type: string
+        descripcion:
+          type:
+          - string
+          - 'null'
+        categoria:
+          type: string
+        modalidad:
+          type: string
+          enum:
+          - donacion
+          - prestamo
+          - intercambio
+        estado:
+          type: string
+          enum:
+          - borrador
+          - disponible
+          - reservada
+          - finalizada
+          - retirada
+    NuevaSolicitud:
+      type: object
+      required:
+      - publicacionId
+      properties:
+        publicacionId:
+          type: integer
+        mensaje:
+          type: string
+    Solicitud:
+      type: object
+      required:
+      - id
+      - publicacionId
+      - estado
+      properties:
+        id:
+          type: integer
+        publicacionId:
+          type: integer
+        mensaje:
+          type: string
+        estado:
+          type: string
+          enum:
+          - pendiente
+          - aceptada
+          - rechazada
+          - cancelada
+    Transaccion:
+      type: object
+      required:
+      - id
+      - publicacionId
+      - estado
+      properties:
+        id:
+          type: integer
+        publicacionId:
+          type: integer
+        estado:
+          type: string
+          enum:
+          - pendiente
+          - entregada
+          - devuelta
+          - cancelada
+    NuevaIncidencia:
+      type: object
+      required:
+      - asunto
+      properties:
+        asunto:
+          type: string
+        descripcion:
+          type: string
+        publicacionId:
+          type: integer
+        transaccionId:
+          type: integer
+    Reto:
+      type: object
+      required:
+      - id
+      - nombre
+      - objetivo
+      - progreso
+      properties:
+        id:
+          type: integer
+        nombre:
+          type: string
+        objetivo:
+          type: integer
+        progreso:
+          type: integer
+        fechaFin:
+          type: string
+          format: date
+    Indicador:
+      type: object
+      required:
+      - codigo
+      - valor
+      - unidad
+      - esEstimacion
+      properties:
+        codigo:
+          type: string
+        valor:
+          type: number
+        unidad:
+          type: string
+        esEstimacion:
+          type: boolean
+        criterio:
+          type: string
+    Error:
+      type: object
+      required:
+      - status
+      - detail
+      properties:
+        status:
+          type: integer
+        title:
+          type: string
+        detail:
+          type: string
