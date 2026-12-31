@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+  <record id="cat_libros" model="sima.categoria"><field name="name">Libros</field><field name="peso_orientativo">0.5</field><field name="es_tic" eval="False"/></record>
+  <record id="cat_escolar" model="sima.categoria"><field name="name">Material escolar</field><field name="peso_orientativo">0.2</field><field name="es_tic" eval="False"/></record>
+  <record id="cat_informatica" model="sima.categoria"><field name="name">Informática</field><field name="peso_orientativo">2.0</field><field name="es_tic" eval="True"/></record>
+  <record id="cat_deporte" model="sima.categoria"><field name="name">Deporte</field><field name="peso_orientativo">0.8</field><field name="es_tic" eval="False"/></record>
+  <record id="cat_mobiliario" model="sima.categoria"><field name="name">Mobiliario</field><field name="peso_orientativo">10.0</field><field name="es_tic" eval="False"/></record>
+</odoo>

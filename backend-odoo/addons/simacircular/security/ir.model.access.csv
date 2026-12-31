@@ -1,0 +1,17 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_usuario_admin,usuario admin,model_sima_usuario,group_admin,1,1,1,1
+access_usuario_api,usuario api,model_sima_usuario,group_api,1,1,1,0
+access_categoria_admin,categoria admin,model_sima_categoria,group_admin,1,1,1,1
+access_categoria_api,categoria api,model_sima_categoria,group_api,1,1,1,0
+access_publicacion_admin,publicacion admin,model_sima_publicacion,group_admin,1,1,1,1
+access_publicacion_api,publicacion api,model_sima_publicacion,group_api,1,1,1,0
+access_solicitud_admin,solicitud admin,model_sima_solicitud,group_admin,1,1,1,1
+access_solicitud_api,solicitud api,model_sima_solicitud,group_api,1,1,1,0
+access_transaccion_admin,transaccion admin,model_sima_transaccion,group_admin,1,1,1,1
+access_transaccion_api,transaccion api,model_sima_transaccion,group_api,1,1,1,0
+access_incidencia_admin,incidencia admin,model_sima_incidencia,group_admin,1,1,1,1
+access_incidencia_api,incidencia api,model_sima_incidencia,group_api,1,1,1,0
+access_reto_admin,reto admin,model_sima_reto,group_admin,1,1,1,1
+access_reto_api,reto api,model_sima_reto,group_api,1,1,1,0
+access_indicador_admin,indicador admin,model_sima_indicador,group_admin,1,1,1,1
+access_indicador_api,indicador api,model_sima_indicador,group_api,1,1,1,0
