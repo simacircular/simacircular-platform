@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <menuitem id="menu_root" name="SIMACIRCULAR"/>
+  <record id="view_usuario_list" model="ir.ui.view">
+    <field name="name">sima.usuario.list</field>
+    <field name="model">sima.usuario</field>
+    <field name="arch" type="xml"><list><field name="name"/><field name="email"/><field name="rol"/></list></field>
+  </record>
+  <record id="view_usuario_form" model="ir.ui.view">
+    <field name="name">sima.usuario.form</field>
+    <field name="model">sima.usuario</field>
+    <field name="arch" type="xml"><form><sheet><group><field name="name"/><field name="email"/><field name="rol"/><field name="phone"/><field name="active"/><field name="publicacion_ids" readonly="1"/></group></sheet></form></field>
+  </record>
+  <record id="action_usuario" model="ir.actions.act_window">
+    <field name="name">Usuarios</field>
+    <field name="res_model">sima.usuario</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_usuario" name="Usuarios" parent="menu_root" action="action_usuario" sequence="10"/>
+  <record id="view_categoria_list" model="ir.ui.view">
+    <field name="name">sima.categoria.list</field>
+    <field name="model">sima.categoria</field>
+    <field name="arch" type="xml"><list><field name="name"/><field name="peso_orientativo"/><field name="es_tic"/></list></field>
+  </record>
+  <record id="view_categoria_form" model="ir.ui.view">
+    <field name="name">sima.categoria.form</field>
+    <field name="model">sima.categoria</field>
+    <field name="arch" type="xml"><form><sheet><group><field name="name"/><field name="peso_orientativo"/><field name="es_tic"/><field name="active"/></group></sheet></form></field>
+  </record>
+  <record id="action_categoria" model="ir.actions.act_window">
+    <field name="name">Categorías</field>
+    <field name="res_model">sima.categoria</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_categoria" name="Categorías" parent="menu_root" action="action_categoria" sequence="20"/>
+  <record id="view_publicacion_list" model="ir.ui.view">
+    <field name="name">sima.publicacion.list</field>
+    <field name="model">sima.publicacion</field>
+    <field name="arch" type="xml"><list><field name="name"/><field name="categoria_id"/><field name="propietario_id"/><field name="modalidad"/><field name="estado"/></list></field>
+  </record>
+  <record id="view_publicacion_form" model="ir.ui.view">
+    <field name="name">sima.publicacion.form</field>
+    <field name="model">sima.publicacion</field>
+    <field name="arch" type="xml"><form><header><button name="action_retirar" type="object" string="Retirar" invisible="estado not in ('borrador','disponible')"/></header><sheet><group><field name="name"/><field name="categoria_id"/><field name="propietario_id"/><field name="modalidad"/><field name="estado"/><field name="conservacion"/><field name="descripcion"/><field name="imagen"/><field name="solicitud_ids" readonly="1"/></group></sheet></form></field>
+  </record>
+  <record id="action_publicacion" model="ir.actions.act_window">
+    <field name="name">Publicaciones</field>
+    <field name="res_model">sima.publicacion</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_publicacion" name="Publicaciones" parent="menu_root" action="action_publicacion" sequence="30"/>
+  <record id="view_solicitud_list" model="ir.ui.view">
+    <field name="name">sima.solicitud.list</field>
+    <field name="model">sima.solicitud</field>
+    <field name="arch" type="xml"><list><field name="publicacion_id"/><field name="solicitante_id"/><field name="estado"/></list></field>
+  </record>
+  <record id="view_solicitud_form" model="ir.ui.view">
+    <field name="name">sima.solicitud.form</field>
+    <field name="model">sima.solicitud</field>
+    <field name="arch" type="xml"><form><header><button name="action_aceptar" type="object" string="Aceptar" invisible="estado != 'pendiente'"/><button name="action_rechazar" type="object" string="Rechazar" invisible="estado != 'pendiente'"/></header><sheet><group><field name="publicacion_id"/><field name="solicitante_id"/><field name="estado" readonly="1"/><field name="mensaje"/></group></sheet></form></field>
+  </record>
+  <record id="action_solicitud" model="ir.actions.act_window">
+    <field name="name">Solicitudes</field>
+    <field name="res_model">sima.solicitud</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_solicitud" name="Solicitudes" parent="menu_root" action="action_solicitud" sequence="40"/>
+  <record id="view_transaccion_list" model="ir.ui.view">
+    <field name="name">sima.transaccion.list</field>
+    <field name="model">sima.transaccion</field>
+    <field name="arch" type="xml"><list><field name="publicacion_id"/><field name="modalidad"/><field name="estado"/><field name="fecha_entrega"/></list></field>
+  </record>
+  <record id="view_transaccion_form" model="ir.ui.view">
+    <field name="name">sima.transaccion.form</field>
+    <field name="model">sima.transaccion</field>
+    <field name="arch" type="xml"><form><header><button name="action_entregar" type="object" string="Registrar entrega" invisible="estado != 'pendiente'"/><button name="action_devolver" type="object" string="Registrar devolución" invisible="modalidad != 'prestamo' or estado != 'entregada'"/><button name="action_cancelar" type="object" string="Cancelar" invisible="estado != 'pendiente'"/></header><sheet><group><field name="publicacion_id"/><field name="modalidad" readonly="1"/><field name="estado" readonly="1"/><field name="fecha_entrega"/><field name="solicitud_id"/><field name="fecha_prevista_devolucion"/></group></sheet></form></field>
+  </record>
+  <record id="action_transaccion" model="ir.actions.act_window">
+    <field name="name">Transacciones</field>
+    <field name="res_model">sima.transaccion</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_transaccion" name="Transacciones" parent="menu_root" action="action_transaccion" sequence="50"/>
+  <record id="view_incidencia_list" model="ir.ui.view">
+    <field name="name">sima.incidencia.list</field>
+    <field name="model">sima.incidencia</field>
+    <field name="arch" type="xml"><list><field name="name"/><field name="informador_id"/><field name="estado"/></list></field>
+  </record>
+  <record id="view_incidencia_form" model="ir.ui.view">
+    <field name="name">sima.incidencia.form</field>
+    <field name="model">sima.incidencia</field>
+    <field name="arch" type="xml"><form><sheet><group><field name="name"/><field name="informador_id"/><field name="estado"/><field name="publicacion_id"/><field name="transaccion_id"/><field name="descripcion"/><field name="resolucion"/></group></sheet></form></field>
+  </record>
+  <record id="action_incidencia" model="ir.actions.act_window">
+    <field name="name">Incidencias</field>
+    <field name="res_model">sima.incidencia</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_incidencia" name="Incidencias" parent="menu_root" action="action_incidencia" sequence="60"/>
+  <record id="view_reto_list" model="ir.ui.view">
+    <field name="name">sima.reto.list</field>
+    <field name="model">sima.reto</field>
+    <field name="arch" type="xml"><list><field name="name"/><field name="fecha_inicio"/><field name="fecha_fin"/><field name="objetivo"/><field name="progreso"/></list></field>
+  </record>
+  <record id="view_reto_form" model="ir.ui.view">
+    <field name="name">sima.reto.form</field>
+    <field name="model">sima.reto</field>
+    <field name="arch" type="xml"><form><sheet><group><field name="name"/><field name="fecha_inicio"/><field name="fecha_fin"/><field name="objetivo"/><field name="progreso"/><field name="categoria_id"/><field name="descripcion"/><field name="participante_ids"/></group></sheet></form></field>
+  </record>
+  <record id="action_reto" model="ir.actions.act_window">
+    <field name="name">Retos</field>
+    <field name="res_model">sima.reto</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_reto" name="Retos" parent="menu_root" action="action_reto" sequence="70"/>
+  <record id="view_indicador_list" model="ir.ui.view">
+    <field name="name">sima.indicador.list</field>
+    <field name="model">sima.indicador</field>
+    <field name="arch" type="xml"><list><field name="fecha"/><field name="codigo"/><field name="valor"/><field name="unidad"/><field name="es_estimacion"/></list></field>
+  </record>
+  <record id="view_indicador_form" model="ir.ui.view">
+    <field name="name">sima.indicador.form</field>
+    <field name="model">sima.indicador</field>
+    <field name="arch" type="xml"><form><sheet><group><field name="fecha"/><field name="codigo"/><field name="valor"/><field name="unidad"/><field name="es_estimacion"/><field name="criterio"/></group></sheet></form></field>
+  </record>
+  <record id="action_indicador" model="ir.actions.act_window">
+    <field name="name">Indicadores</field>
+    <field name="res_model">sima.indicador</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_indicador" name="Indicadores" parent="menu_root" action="action_indicador" sequence="80"/>
+  <record id="server_recalcular" model="ir.actions.server">
+    <field name="name">Recalcular indicadores</field>
+    <field name="model_id" ref="model_sima_indicador"/>
+    <field name="state">code</field>
+    <field name="code">model.recalcular()</field>
+  </record>
+  <menuitem id="menu_recalcular" name="Recalcular indicadores" parent="menu_root" action="server_recalcular" sequence="90"/>
+</odoo>
