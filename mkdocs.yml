@@ -1,6 +1,7 @@
 site_name: SIMACIRCULAR · Dona-li una segona vida
 site_description: Plataforma digital de economía circular y reutilización para el IES Lluís Simarro
 site_author: Equipo SIMACIRCULAR
+site_url: https://simacircular.github.io/simacircular-platform/
 repo_url: https://github.com/simacircular/simacircular-platform
 repo_name: simacircular/simacircular-platform
 theme:

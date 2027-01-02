@@ -26,7 +26,7 @@ Un usuario publica un objeto → otro lo consulta y lo solicita → se acepta �
 
 ## Documentación
 
-La documentación vive en [`docs/`](docs/index.md) y se publica con MkDocs:
+La documentación vive en [`docs/`](docs/index.md) y se publica con MkDocs en <https://simacircular.github.io/simacircular-platform/>. Para verla en local:
 
 ```bash
 pip install -r requirements-docs.txt
