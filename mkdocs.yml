@@ -24,6 +24,13 @@ theme:
     - navigation.sections
     - navigation.top
     - content.code.copy
+  markdown_extensions:
+  - tables
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
 nav:
   - Inicio: index.md
   - Ficha del reto: 00-ficha-del-reto/index.md
